@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Mosaico 4x3 — Visualização</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { 
+      margin:0; 
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; 
+      background:#0fcb1b; /* verde escolhido */
+      color:#eaf0f6; 
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* 4 colunas fixas */
+      gap: 16px;
+      padding: 16px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background:#11141a;
+      border:1px solid #1a2230;
+      border-radius:0; /* cantos retos */
+      overflow:hidden;
+      box-shadow:0 4px 18px rgba(0,0,0,.2);
+    }
+    .thumb {
+      aspect-ratio: 16/10;
+      background:#0f1116;
+      overflow:hidden;
+    }
+    .thumb img {
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: rgba(0,0,0,0.2);
+      font-size: 14px;
+      font-weight: bold;
+      color: #08390b;
+    }
+  </style>
+</head>
+<body>
+  <!-- ❌ header removido -->
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span id="timer">Atualizando em 30:00</span>
+  </footer>
+
+  <script>
+    // Tempo em segundos (30 minutos)
+    let timeLeft = 30 * 60;
+    const timerEl = document.getElementById("timer");
+
+    const countdown = setInterval(() => {
+      timeLeft--;
+      const minutes = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const seconds = String(timeLeft % 60).padStart(2, '0');
+      timerEl.textContent = `Atualizando em ${minutes}:${seconds}`;
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        location.reload();
+      }
+    }, 1000);
+
+    const LINKS = [
+      "https://pages.solarz.com.br/shareable/usina/35a1154f-8afb-4513-8b77-d759e11a4483",
+      "https://pages.solarz.com.br/shareable/usina/8cab618d-b2f4-4f4a-818f-f34a6289131d",
+      "https://pages.solarz.com.br/shareable/usina/6e2108a4-8f81-4c7b-94e4-584732d12179",
+      "https://pages.solarz.com.br/shareable/usina/6a59d6cb-af1a-4a86-8d82-bd9e4f8524ab",
+      "https://pages.solarz.com.br/shareable/usina/f1f765a3-10ef-49eb-90a2-37db286b6fb4",
+      "https://pages.solarz.com.br/shareable/usina/e1456a80-5e87-447c-b4bc-206021495854",
+      "https://pages.solarz.com.br/shareable/usina/c8dc9387-818a-4a9c-ac98-e8a0490e726c",
+      "https://pages.solarz.com.br/shareable/usina/fb164bf8-bf4a-4c5c-a8e1-1e153f178b7a",
+      "https://pages.solarz.com.br/shareable/usina/440be73a-0a53-421d-8b80-6d89503c7154",
+      "https://pages.solarz.com.br/shareable/usina/4e2eb6c9-3062-4f4e-aecf-caa81fde143a",
+      "https://pages.solarz.com.br/shareable/usina/e03b3596-5afe-41b2-9ed1-f3d37e16c1ab",
+      "https://pages.solarz.com.br/shareable/usina/e03b3596-5afe-41b2-9ed1-f3d37e16c1ab"
+    ];
+
+    const shotURL = (url, w=600) => `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=${w}`;
+
+    const grid = document.getElementById("grid");
+    LINKS.forEach(url => {
+      grid.innerHTML += `
+        <section class="card">
+          <div class="thumb">
+            <img src="${shotURL(url,800)}" loading="lazy" alt="Prévia do site" />
+          </div>
+        </section>`;
+    });
+  </script>
+</body>
+</html>
